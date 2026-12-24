@@ -34,7 +34,7 @@ p{margin:0 0 13px}
 .pad{padding:clamp(19px,5vw,42px)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);align-items:center;color:white;background:var(--pine)}
 .hero img{display:block;width:100%;height:auto}
-.hero h1{font-size:clamp(3.1rem,7.5vw,5.5rem);max-width:8ch;line-height:.89}
+.hero :is(h1,h2){font-size:clamp(3.1rem,7.5vw,5.5rem);max-width:8ch;line-height:.89}
 @media(max-width:650px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:651px) and (max-height:480px) and (orientation:landscape){
   .hero picture{display:grid;justify-items:center}
@@ -89,7 +89,7 @@ footer ul{margin:7px 0 0;padding-left:18px}
   header{padding:max(9px,env(safe-area-inset-top)) 0 9px;min-height:52px;gap:6px}
   #plan-top{padding-inline:8px}
   .hero .pad{padding:14px 15px}
-  .hero h1{max-width:none;font-size:clamp(1.9rem,8vw,3.4rem);line-height:1;margin-bottom:8px}
+  .hero :is(h1,h2){max-width:none;font-size:clamp(1.9rem,8vw,3.4rem);line-height:1;margin-bottom:8px}
   .hero .eyebrow{margin-bottom:4px}
   .hero p:last-of-type{font-size:.94rem;line-height:1.4;margin-bottom:0}
   .hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
@@ -110,7 +110,7 @@ footer ul{margin:7px 0 0;padding-left:18px}
   .rank-name{font-size:.95rem}
   .row-actions{gap:3px}
   #group .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  #group .actions .primary,#memory-open{grid-column:1/-1}
+  #group .actions .primary{grid-column:1/-1}
   #group .actions .plain{padding-inline:5px;line-height:1.3}
   .memory-grid{margin-top:8px}
 }
@@ -155,20 +155,30 @@ footer ul{margin:7px 0 0;padding-left:18px}
 <p class="note" id="group-status" role="status"></p>
 <ol class="results" id="results"></ol>
 <details id="vote-details" hidden><summary>Come si forma la classifica</summary><p class="note">La prima scelta di ciascuno vale 27 punti, la seconda 26 e così via. Le attività lasciate fuori non ricevono punti. A parità di punti conta il numero di prime scelte.</p></details>
-<div class="actions"><button class="primary" type="button" id="gift-open">Apri il regalo</button><button class="secondary" type="button" id="memory-open">Memory delle curiosità</button><button class="plain" type="button" id="edit-vote">Ordina le tue priorità</button><button class="plain" type="button" id="share-link" hidden>Copia il link per la famiglia</button></div>
+<div class="actions"><button class="primary" type="button" id="memory-open">Gioca al memory</button><button class="plain" type="button" id="edit-vote">Ordina le tue priorità</button><button class="plain" type="button" id="share-link" hidden>Copia il link per la famiglia</button></div>
 <p class="note" id="share-status" role="status"></p>
 </section>
 <section class="panel pad" id="memory" hidden>
-<h2 tabindex="-1">Il memory delle curiosità</h2><p>Trova le sei coppie. Gira due carte alla volta e abbina ogni foto al suo indizio.</p>
+<h2 tabindex="-1">Il memory delle curiosità</h2><p>Abbina ogni foto al suo indizio. Trova tutte le sei coppie per aprire il regalo.</p>
 <p class="note" id="memory-status" role="status"></p><div class="memory-grid" id="memory-grid"></div>
 <ul class="memory-discoveries" id="memory-discoveries" hidden></ul>
-<div class="actions"><button class="primary" type="button" id="memory-gift">Apri il regalo</button><button class="plain" type="button" id="memory-back">Torna alla lista</button></div>
+<div class="actions"><button class="primary" type="button" id="memory-gift" hidden>Apri il regalo</button><button class="plain" type="button" id="memory-back">Torna alla classifica</button></div>
 </section>
 <section class="panel gift" id="gift" hidden>
 <div class="gift-symbol" aria-hidden="true">♥</div><p class="eyebrow">Buon Natale, famiglia</p>
 <h2 tabindex="-1">La casa a Madrid<br>è il mio regalo per voi.</h2>
 <p>L’ho pagata io. Non vedo l’ora di vivere questo viaggio insieme. ♥</p>
-<div class="actions"><button type="button" class="secondary" id="gift-back">Torna alla nostra lista</button></div>
+<div class="actions"><button type="button" class="secondary" id="gift-next">Continua</button></div>
+</section>
+<section class="panel hero" id="ending" hidden>
+<picture>
+<source type="image/webp" srcset="./photos/famiglia-480.webp 480w, ./photos/famiglia-768.webp 768w, ./photos/famiglia-992.webp 992w" sizes="(max-width: 650px) calc(100vw - 26px), (max-width: 880px) 49vw, 416px">
+<img src="./photos/famiglia-madrid.jpg" width="992" height="994" loading="lazy" alt="Ritratto illustrato della famiglia">
+</picture>
+<div class="pad">
+<h2 tabindex="-1">Ci vediamo a Madrid!</h2>
+<div class="actions"><button type="button" class="primary" id="replay">Gioca ancora</button><button type="button" class="secondary" id="ending-classifica">Vedi la classifica</button></div>
+</div>
 </section>
 <footer><details><summary>Crediti delle fotografie</summary><ul id="photo-credits"></ul><p>Foto ritagliate nell’impaginazione.</p></details></footer>
 </main>
@@ -409,6 +419,8 @@ function openMemory() {
 
   const feedback = el("memory-status");
   const discoveries = el("memory-discoveries");
+  const giftButton = el("memory-gift");
+  giftButton.hidden = true;
   let opened = [];
   let matched = 0;
 
@@ -455,10 +467,12 @@ function openMemory() {
         found.append(external(card.curiosity.source, card.curiosity.name));
         discoveries.append(found);
         discoveries.hidden = false;
-        feedback.textContent = matched === CURIOSITIES.length
+        const completed = matched === CURIOSITIES.length;
+        giftButton.hidden = !completed;
+        feedback.textContent = completed
           ? "Hai scoperto tutte le curiosità!"
           : "Coppia trovata. " + matched + " di " + CURIOSITIES.length + ".";
-        (cards.find((item) => !item.button.disabled)?.button || el("memory-gift")).focus();
+        (cards.find((item) => !item.button.disabled)?.button || giftButton).focus();
       } else {
         feedback.textContent = "Queste carte non combaciano. Prova ancora.";
         memoryTimer = window.setTimeout(() => {
@@ -558,9 +572,16 @@ el("share-link").addEventListener("click", async () => {
     el("share-status").textContent = "Link copiato.";
   } catch { el("share-status").textContent = "Copia il link dalla barra degli indirizzi."; }
 });
-el("gift-open").addEventListener("click", () => show("gift"));
-el("memory-gift").addEventListener("click", () => show("gift"));
-el("gift-back").addEventListener("click", openGroup);
+el("memory-gift").addEventListener("click", () => {
+  if (current === "memory" && !el("memory-gift").hidden) show("gift");
+});
+el("gift-next").addEventListener("click", () => show("ending"));
+el("replay").addEventListener("click", () => {
+  stageIndex = 0;
+  choiceRows = STAGES.map((stage) => stage.pairs.map(() => ""));
+  renderStage();
+});
+el("ending-classifica").addEventListener("click", openGroup);
 el("memory-back").addEventListener("click", openGroup);
 el("memory-open").addEventListener("click", openMemory);
 window.addEventListener("hashchange", () => window.location.reload());
