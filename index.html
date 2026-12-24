@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172d27">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Natale a Madrid · In famiglia</title>
+<style>
+:root{color-scheme:light;--pine:#172d27;--pine-2:#26463b;--cream:#fffaf0;--ivory:#f6eddb;--ink:#242820;--muted:#605e50;--gold:#e3b568;--berry:#90372e;--line:#ddd0b9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f0e5cf;color:var(--ink);font-family:system-ui,sans-serif;line-height:1.5}
+main{max-width:880px;margin:auto;padding:0 18px 32px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{font:700 clamp(1.05rem,4vw,1.45rem) Georgia,serif;color:var(--pine)}
+.brand span{color:var(--berry);margin-right:.3em}
+a{color:var(--berry);text-underline-offset:3px}
+button,input{font:inherit}
+button{min-height:44px;padding:9px 15px;border:1px solid var(--line);border-radius:9px;background:#fffcf5;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.62;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a45b1d;outline-offset:3px}
+.primary{background:var(--berry);border-color:var(--berry);color:white;font-weight:650}
+.secondary{color:var(--pine);font-weight:600}
+.plain{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--berry);font-weight:750;margin:0 0 8px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.05;text-wrap:balance}
+h1,h2{font-size:clamp(2.15rem,6vw,3.7rem);letter-spacing:-.045em;margin:0 0 13px}
+h3{font-size:1.28rem;margin:0 0 8px}
+h1:focus,h2:focus{outline:none}
+p{margin:0 0 13px}
+.panel{border-radius:22px;background:var(--cream);overflow:hidden;border:1px solid #dccdb2;box-shadow:0 18px 54px #3926111a}
+.pad{padding:clamp(19px,5vw,42px)}
+.hero{position:relative;display:grid;align-items:end;min-height:435px;isolation:isolate;color:white;background:var(--pine)}
+.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero img{z-index:-2;object-position:center 58%}
+.hero:after{content:"";z-index:-1;background:linear-gradient(0deg,#162a24 0%,#162a24e8 24%,#162a2452 61%,#162a241f 100%)}
+.hero h1{font-size:clamp(3.1rem,10vw,6.45rem);max-width:8ch;line-height:.86}
+.hero .eyebrow,.gift .eyebrow{color:var(--gold)}
+.hero p:last-of-type{max-width:35ch}
+.hero .secondary,.gift .secondary{background:transparent;color:white;border-color:#c9bd9a}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.photo{height:clamp(150px,28vw,250px);background:var(--pine);position:relative;margin:0}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;bottom:10px;left:14px;background:var(--pine);color:white;padding:3px 9px;border-radius:5px;font-size:.8rem}
+fieldset{border:0;padding:0;margin:17px 0;min-width:0}
+legend{padding:0;margin-bottom:6px;font-size:.88rem;color:var(--muted)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{text-align:left;min-height:58px}
+.choice[aria-pressed="true"]{background:#e1eadc;border-color:var(--pine-2);color:var(--pine);font-weight:650}
+.note{color:var(--muted);font-size:.91rem}
+.notice{padding:10px 13px;border-left:3px solid var(--gold);background:#f6ead2;margin:12px 0;color:#493a27}
+.field{display:grid;gap:5px;margin:15px 0;max-width:360px;font-weight:650}
+input{min-height:44px;border:1px solid #a7987c;border-radius:8px;padding:8px 10px;background:#fffdf8;color:var(--ink);width:100%}
+ol.priority,ol.results{list-style:none;counter-reset:place;padding:0;margin:0 0 16px}
+.priority li,.results li{counter-increment:place;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:7px 0}
+.priority li::before,.results li::before{content:counter(place);display:grid;place-items:center;width:29px;height:29px;flex:none;border-radius:50%;background:#efe1c7;font-size:.8rem;font-weight:700;color:var(--pine)}
+.rank-name{flex:1}
+.row-actions{display:flex;gap:3px}
+.icon-button{min-width:44px;padding:6px}
+details{padding:10px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;color:var(--pine)}
+.pick-list{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 13px}
+.pick-list button{text-align:left}
+.group-list{display:grid;gap:8px;margin:10px 0}
+.activity{border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.activity p{font-size:.88rem;color:var(--muted);margin:4px 0}
+.activity a{display:inline-block;font-size:.85rem;margin-right:12px;padding:3px 0}
+.arrival{background:#eee2cb;border-radius:12px;padding:13px 15px;margin:18px 0}
+.arrival p{margin:4px 0}
+.gift{text-align:center;background:radial-gradient(ellipse at top,#36594a,var(--pine) 67%);color:white;padding:clamp(28px,7vw,65px)}
+.gift .actions{justify-content:center}
+.gift-symbol{display:grid;place-items:center;margin:0 auto 16px;width:78px;height:78px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:2.1rem}
+.memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:440px;margin:16px 0}
+.memory-card{min-height:70px;background:var(--pine);color:var(--gold);font-size:1.55rem}
+.memory-card[data-open="true"]{background:#f2e4c8;color:var(--ink)}
+.memory-card[data-matched="true"]{background:#dfebda;color:var(--pine);opacity:1}
+footer{font-size:.78rem;color:var(--muted);padding:16px 0}
+footer ul{margin:7px 0 0;padding-left:18px}
+@media(max-width:450px){main{padding-inline:12px}.hero{min-height:435px}.priority li{gap:6px}.rank-name{font-size:.94rem}.row-actions{gap:1px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span aria-hidden="true">✦</span> Natale a Madrid</div><button type="button" class="plain" id="plan-top">Itinerario e classifica</button></header>
+<section class="panel hero" id="intro">
+<img id="hero-image" fetchpriority="high" alt="">
+<div class="pad">
+<p class="eyebrow">Un viaggio in famiglia</p>
+<h1 tabindex="-1">Natale a Madrid</h1>
+<p>Tre livelli di scelte, una lista da decidere insieme e un regalo da aprire.</p>
+<div class="actions"><button type="button" class="primary" id="start">Cominciamo</button><button type="button" class="secondary" id="see-plan">Vediamo l’itinerario</button></div>
+</div>
+</section>
+<section class="panel" id="game" hidden>
+<figure class="photo"><img id="stage-image" alt=""><figcaption id="stage-caption"></figcaption></figure>
+<div class="pad">
+<p class="eyebrow" id="stage-number"></p><h2 tabindex="-1" id="stage-title"></h2><p id="stage-intro"></p><div id="stage-pairs"></div>
+<div class="actions"><button class="primary" type="button" id="stage-next" disabled>Continua</button><button class="plain" type="button" id="stage-back">Indietro</button></div>
+</div>
+</section>
+<section class="panel pad" id="ballot" hidden>
+<p class="eyebrow">Le tue preferenze</p><h2 tabindex="-1">Cosa vorresti fare per primo?</h2>
+<p class="note">Metti in cima le attività a cui tieni di più. Puoi aggiungerne altre dall’itinerario o lasciare fuori quelle che ti interessano meno.</p>
+<div class="notice" id="preview-ballot" hidden>Anteprima locale. Qui il voto resta su questo browser.</div>
+<form id="vote-form">
+<label class="field">Il tuo nome o soprannome<input id="voter-name" name="nickname" autocomplete="nickname" maxlength="28" required></label>
+<ol class="priority" id="priority"></ol>
+<p class="note" id="empty-priority" hidden>Aggiungi almeno un’attività prima di salvare.</p>
+<details id="add-activities"><summary>Aggiungi dall’itinerario</summary><div id="available"></div></details>
+<p class="note" id="vote-status" role="status"></p>
+<div class="actions"><button class="primary" id="save-vote">Salva le mie priorità</button><button class="plain" type="button" id="ballot-back">Indietro</button></div>
+</form>
+</section>
+<section class="panel pad" id="group" hidden>
+<h2 tabindex="-1">La nostra Madrid</h2>
+<p class="note" id="group-status" role="status"></p>
+<ol class="results" id="results"></ol>
+<details id="vote-details" hidden><summary>Come si forma la classifica</summary><p class="note">La prima scelta di ciascuno vale 27 punti, la seconda 26 e così via. Le attività lasciate fuori non ricevono punti. A parità di punti conta il numero di prime scelte.</p></details>
+<div class="actions"><button class="primary" type="button" id="gift-open">Apri il regalo</button><button class="secondary" type="button" id="memory-open">Facciamo un memory</button><button class="plain" type="button" id="edit-vote">Ordina le tue priorità</button><button class="plain" type="button" id="share-link" hidden>Copia il link per la famiglia</button></div>
+<p class="note" id="share-status" role="status"></p>
+<div class="arrival"><h3>Il volo</h3><p>Partenza da confermare · arrivo a Orio alle 12:00, come da itinerario.</p><a href="https://maps.app.goo.gl/pR26yWNopwSbL82G8" target="_blank" rel="noopener noreferrer">Aeroporto di Madrid sulla mappa</a></div>
+<h3>Tutto l’itinerario</h3><p class="note">Per orari festivi, biglietti e prenotazioni, trovi i siti ufficiali nelle singole tappe.</p>
+<div id="itinerary"></div>
+</section>
+<section class="panel pad" id="memory" hidden>
+<h2 tabindex="-1">Il memory di Natale</h2><p>Gira due carte per volta e trova le tre coppie.</p>
+<div class="memory-grid" id="memory-grid"></div><p class="note" id="memory-status" role="status"></p>
+<div class="actions"><button class="primary" type="button" id="memory-gift">Apri il regalo</button><button class="plain" type="button" id="memory-back">Torna alla lista</button></div>
+</section>
+<section class="panel gift" id="gift" hidden>
+<div class="gift-symbol" aria-hidden="true">♥</div><p class="eyebrow">Buon Natale, famiglia</p>
+<h2 tabindex="-1">La casa a Madrid<br>è il mio regalo per voi.</h2>
+<p>L’ho pagata io. Non vedo l’ora di vivere questo viaggio insieme. ♥</p>
+<div class="actions"><button type="button" class="secondary" id="gift-back">Torna alla nostra lista</button></div>
+</section>
+<footer><details><summary>Crediti delle fotografie</summary><ul id="photo-credits"></ul><p>Foto ritagliate nell’impaginazione.</p></details></footer>
+</main>
+<script>
+const ACTIVITIES = [["prado","Museo del Prado","musei","KvcfG4KBoMwUMpwQ8","https://www.museodelprado.es/","Lun–sab 10:00–20:00 · dom 10:00–19:00 · 6 gennaio 10:00–14:00"],["palazzo","Palazzo Reale","musei","MAP5aAAsqcorPYPp6","https://www.patrimonionacional.es/visita/palacio-real-de-madrid","6 gennaio chiuso"],["reina","Museo Reina Sofía","musei","CW7rQSK5qFCoyCPi8","https://www.museoreinasofia.es/","Lun e mer–sab 10:00–21:00 · dom 10:00–14:30 · mar e 6 gennaio chiuso"],["thyssen","Museo Thyssen-Bornemisza","musei","LsdY1Zk9qmNL3MTk6","https://www.museothyssen.org/visita/horarios-tarifas","Lunedì gratis 12:00–16:00 (collezione) · sabato gratis 21:00–23:00 (alcune temporanee)."],["cerralbo","Museo Cerralbo","musei","vLpJqKAaMXGqg5b19","https://www.cultura.gob.es/mcerralbo/visita/horariosytarifas.html","Ingresso ordinario 3 € · domenica gratis · 6 gennaio chiuso"],["romanticismo","Museo del Romanticismo","musei","2hKwYvGD6FpKMosd8","https://www.cultura.gob.es/mromanticismo/visita/horariosytarifas.html","Ingresso ordinario 3 € · gratis la domenica e il sabato dopo le 14:00"],["storia","Museo di Storia di Madrid","musei","GXXfTM6tjvLX56EM6","","Gratis"],["san-isidro","Museo di San Isidro","musei","6LUhLuXpfdc57grk9","","Gratis · visita breve"],["plaza-mayor","Plaza Mayor","citta","iWyPPV7xXaWAmDYcA"],["retiro","Parco del Retiro","citta","2pRe3SJzKuCtzK1c6"],["debod","Tempio di Debod al tramonto","citta","PmQutycMiwdw2ayeA","https://servpub.madrid.es/TemploDebod/Login","Al tramonto · interno gratuito con prenotazione · lunedì e 6 gennaio chiuso"],["alcala","Puerta de Alcalá","citta","ue2JwJ4WiGUkNMyr8"],["colon","Plaza de Colón","citta","g3yb94fSpZ3KanA37"],["sol","Puerta del Sol","citta","Dvn3K1hWmjTHsTgv7"],["gran-via","Luci di Natale sulla Gran Vía","citta"],["almudena","Cattedrale dell’Almudena","citta","27JcacWFMDnkPRJp9","https://catedraldelaalmudena.es/"],["san-andres","Chiesa di San Andrés Apóstol","citta","CZyqRx5QjfptohsY9"],["letras","Barrio de las Letras","citta"],["latina","La Latina","citta"],["lavapies","Lavapiés","citta"],["malasana","Malasaña","citta","","https://www.google.com/search?kgmid=%2Fg%2F11y020fqg"],["cabalgata","Cabalgata de Reyes","uscite","","https://www.esmadrid.com/agenda/cabalgata-reyes-magos","Sfilata dei Re Magi · sera del 5 gennaio"],["ventas","Plaza de Toros de Las Ventas","uscite","DTDYnsisS96GPYtq9","https://www.las-ventas.com/"],["bernabeu","Stadio Santiago Bernabéu","uscite","9vpdmeZeTw3sCYvp8"],["toledo","Gita a Toledo","uscite","","","Circa 34 minuti di treno, secondo l’itinerario"],["segovia","Gita a Segovia","uscite","","","Circa 1 ora tra treno e bus, secondo l’itinerario"],["escorial","Monastero di El Escorial","uscite","","https://www.patrimonionacional.es/visita/real-monasterio-de-san-lorenzo-de-el-escorial","Circa 1 ora in treno, secondo l’itinerario"]];
+const STAGES = [{"title":"Un pomeriggio al museo","image":"retiro","caption":"Una pausa al Retiro","intro":"Quale visita metteresti in programma?","pairs":[["prado","reina"],["palazzo","thyssen"]]},{"title":"Tra piazze e luci","image":"plaza","caption":"Plaza Mayor","intro":"Scegli dove vorresti fare la prossima passeggiata.","pairs":[["plaza-mayor","retiro"],["debod","gran-via"]]},{"title":"Una giornata da ricordare","image":"navidad","caption":"Gran Vía","intro":"Cosa ti piacerebbe raccontare al ritorno?","pairs":[["cabalgata","bernabeu"],["toledo","segovia"]]}];
+const PHOTOS = {"navidad":["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Navidad_-_Gran_Via_-_Madrid_01.jpg/960px-Navidad_-_Gran_Via_-_Madrid_01.jpg","Le luci di Natale sulla Gran Vía","https://commons.wikimedia.org/wiki/File:Navidad_-_Gran_Via_-_Madrid_01.jpg","Javier Perez Montes","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],"retiro":["https://upload.wikimedia.org/wikipedia/commons/4/49/Cristal_Palace_Madrid.jpg","Il Palacio de Cristal al Retiro","https://commons.wikimedia.org/wiki/File:Cristal_Palace_Madrid.jpg","Carlos Reusser Monsálvez","CC0 1.0","https://creativecommons.org/publicdomain/zero/1.0/"],"plaza":["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Plaza_Mayor_%28Madrid%29.jpg/960px-Plaza_Mayor_%28Madrid%29.jpg","Plaza Mayor illuminata a Natale","https://commons.wikimedia.org/wiki/File:Plaza_Mayor_(Madrid).jpg","Carlos M. M.","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"]};
+const CONFIG = { url: "", publishableKey: "" };
+const GROUPS = { musei: "Musei e palazzi", citta: "Piazze, monumenti e quartieri", uscite: "Eventi, stadi e gite" };
+const byId = new Map(ACTIVITIES.map((row) => [row[0], row]));
+const el = (id) => document.getElementById(id);
+const invite = new URLSearchParams(location.hash.slice(1)).get("invito");
+const live = !!(CONFIG.url && CONFIG.publishableKey && /^[a-f0-9]{48}$/.test(invite || ""));
+const preview = location.protocol === "file:" || (!CONFIG.url && new URLSearchParams(location.search).has("anteprima"));
+const key = "madrid-family-" + (live ? invite : "preview");
+const saved = readSaved();
+let identity = saved.identity || (globalThis.crypto?.randomUUID?.() || "");
+let current = "intro";
+let stageIndex = 0;
+let choiceRows = STAGES.map((stage) => stage.pairs.map(() => ""));
+let priorities = saved.order || [];
+let votingFromGame = true;
+let submitting = false;
+let resultRequest = 0;
+let memoryTimer;
+
+function readSaved() {
+  try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; }
+  catch { return {}; }
+}
+
+function persist(state) {
+  try { localStorage.setItem(key, JSON.stringify(state)); }
+  catch {}
+}
+
+function node(tag, content, className) {
+  const item = document.createElement(tag);
+  if (content !== undefined) item.textContent = content;
+  if (className) item.className = className;
+  return item;
+}
+
+function external(href, label) {
+  const link = node("a", label);
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function show(id) {
+  window.clearTimeout(memoryTimer);
+  document.querySelectorAll("main > section").forEach((item) => { item.hidden = item.id !== id; });
+  current = id;
+  el(id).querySelector("h1,h2").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function photo(img, id) {
+  const [src, alt] = PHOTOS[id];
+  img.src = src;
+  img.alt = alt;
+}
+
+function renderStage() {
+  const stage = STAGES[stageIndex];
+  photo(el("stage-image"), stage.image);
+  el("stage-caption").textContent = stage.caption;
+  el("stage-number").textContent = "Livello " + (stageIndex + 1) + " di " + STAGES.length;
+  el("stage-title").textContent = stage.title;
+  el("stage-intro").textContent = stage.intro;
+  el("stage-next").textContent = stageIndex === STAGES.length - 1 ? "Metti in ordine le tue scelte" : "Continua";
+  const groups = stage.pairs.map((pair, pairIndex) => {
+    const field = node("fieldset");
+    field.append(node("legend", "Scelta " + (pairIndex + 1) + " di " + stage.pairs.length));
+    const buttons = node("div", undefined, "options");
+    pair.forEach((id) => {
+      const button = node("button", byId.get(id)[1], "choice");
+      button.type = "button";
+      button.dataset.id = id;
+      button.setAttribute("aria-pressed", String(choiceRows[stageIndex][pairIndex] === id));
+      button.addEventListener("click", () => {
+        choiceRows[stageIndex][pairIndex] = id;
+        [...buttons.children].forEach((option) => option.setAttribute("aria-pressed", String(option.dataset.id === id)));
+        el("stage-next").disabled = !choiceRows[stageIndex].every(Boolean);
+      });
+      buttons.append(button);
+    });
+    field.append(buttons);
+    return field;
+  });
+  el("stage-pairs").replaceChildren(...groups);
+  el("stage-next").disabled = !choiceRows[stageIndex].every(Boolean);
+  show("game");
+}
+
+function changePriority(id, offset) {
+  const position = priorities.indexOf(id);
+  if (offset === 0) priorities.splice(position, 1);
+  else {
+    const destination = position + offset;
+    [priorities[position], priorities[destination]] = [priorities[destination], priorities[position]];
+  }
+  renderPriority();
+  const row = [...el("priority").children].find((item) => item.dataset.id === id);
+  const controls = row && [...row.querySelectorAll("button")].filter((button) => !button.disabled);
+  const control = controls?.find((button) => Number(button.dataset.offset) === offset) || controls?.[0];
+  (control || el("add-activities").querySelector("summary")).focus();
+}
+
+function renderPriority() {
+  const rows = priorities.map((id, index) => {
+    const name = byId.get(id)[1];
+    const row = node("li");
+    row.dataset.id = id;
+    row.append(node("span", name, "rank-name"));
+    const controls = node("div", undefined, "row-actions");
+    const actions = [[-1,"↑","Alza"],[1,"↓","Abbassa"],[0,"×","Rimuovi"]];
+    actions.forEach(([offset, icon, label]) => {
+      const button = node("button", icon, "icon-button");
+      button.type = "button";
+      button.dataset.offset = offset;
+      button.setAttribute("aria-label", label + " " + name);
+      button.disabled = index + offset < 0 || index + offset >= priorities.length;
+      button.addEventListener("click", () => changePriority(id, offset));
+      controls.append(button);
+    });
+    row.append(controls);
+    return row;
+  });
+  el("priority").replaceChildren(...rows);
+  el("empty-priority").hidden = rows.length > 0;
+  el("save-vote").disabled = !rows.length || submitting || !(live || preview);
+  const groups = Object.entries(GROUPS).map(([group, label]) => {
+    const section = node("div");
+    const choices = node("div", undefined, "pick-list");
+    ACTIVITIES.filter(([id,,category]) => category === group && !priorities.includes(id)).forEach(([id, name]) => {
+      const button = node("button", "+ " + name);
+      button.type = "button";
+      button.addEventListener("click", () => {
+        priorities.push(id);
+        renderPriority();
+        (el("available").querySelector("button") || el("add-activities").querySelector("summary")).focus();
+      });
+      choices.append(button);
+    });
+    if (choices.childElementCount) section.append(node("h3", label), choices);
+    return section;
+  });
+  el("available").replaceChildren(...groups);
+}
+
+function openBallot(fromGame) {
+  votingFromGame = fromGame;
+  if (fromGame) priorities = [...new Set([...choiceRows.flat(), ...priorities])];
+  el("vote-status").textContent = !live && !preview ? "Per votare, apri il link d’invito della famiglia." : "";
+  el("voter-name").value ||= saved.name || "";
+  renderPriority();
+  show("ballot");
+}
+
+async function request(method, values) {
+  const response = await fetch(CONFIG.url + "/rest/v1/rpc/" + method, {
+    method: "POST",
+    headers: { apikey: CONFIG.publishableKey, "Content-Type": "application/json" },
+    body: JSON.stringify(values)
+  });
+  const body = await response.json();
+  if (!response.ok) {
+    const messages = { FAMILY_INVITE: "Il link d’invito non è valido.", FAMILY_FULL: "Sono già arrivati quattro voti. Usa il telefono con cui hai votato per modificare il tuo ordine.", FAMILY_NAME: "Questo soprannome è già in uso. Scegline un altro o torna al telefono con cui hai votato." };
+    throw new Error(messages[body.message] || "Connessione alla lista non riuscita. Riprova tra poco.");
+  }
+  return body;
+}
+
+function scoreVotes(votes) {
+  const score = new Map();
+  votes.forEach(({ order }) => order.forEach((id, place) => {
+    const item = score.get(id) || { id, points: 0, firsts: 0 };
+    item.points += ACTIVITIES.length - place;
+    item.firsts += Number(place === 0);
+    score.set(id, item);
+  }));
+  return [...score.values()];
+}
+
+function displayResults(votes, ranking = scoreVotes(votes)) {
+  ranking.sort((left,right) => right.points - left.points || right.firsts - left.firsts || byId.get(left.id)[1].localeCompare(byId.get(right.id)[1], "it"));
+  const rows = ranking.map(({ id, points }) => {
+    const row = node("li");
+    row.append(node("span", byId.get(id)[1], "rank-name"), node("span", points + " pt", "note"));
+    return row;
+  });
+  el("results").replaceChildren(...rows);
+  el("vote-details").hidden = !rows.length;
+  const names = votes.map((vote) => vote.name).join(", ");
+  el("group-status").textContent = live
+    ? votes.length + (votes.length === 1 ? " voto su 4" : " voti su 4") + (names ? " · " + names : " · Le priorità appariranno qui dopo il primo voto.")
+    : preview
+      ? "Anteprima locale" + (names ? " · Preferenze di " + names : " · Salva un voto per provare la classifica.")
+      : "Apri il link d’invito per vedere la classifica della famiglia.";
+}
+
+async function refreshGroup() {
+  if (!live) {
+    const localVote = readSaved();
+    displayResults(preview && localVote.name && localVote.order?.length ? [localVote] : []);
+    return;
+  }
+  const sequence = ++resultRequest;
+  try {
+    const state = await request("madrid_family_state", { p_invite: invite, p_device: identity || null });
+    if (sequence !== resultRequest) return;
+    if (state.mine && !saved.name && !priorities.length) {
+      priorities = state.mine.order;
+      el("voter-name").value = state.mine.name;
+      persist({ identity, ...state.mine });
+    }
+    if (current === "group") displayResults(state.members, state.scores);
+  } catch (error) {
+    if (sequence === resultRequest && current === "group") el("group-status").textContent = error.message;
+  }
+}
+
+function openGroup() {
+  show("group");
+  refreshGroup();
+}
+
+function buildItinerary() {
+  const groups = Object.entries(GROUPS).map(([group,label]) => {
+    const block = node("details");
+    block.append(node("summary", label));
+    const list = node("div", undefined, "group-list");
+    ACTIVITIES.filter(([, , category]) => category === group).forEach(([,name,,map,site,note]) => {
+      const item = node("div", undefined, "activity");
+      item.append(node("strong", name));
+      if (note) item.append(node("p", note));
+      const links = node("div");
+      if (map) links.append(external("https://maps.app.goo.gl/" + map, "Mappa"));
+      if (site) links.append(external(site, site.includes("TemploDebod") ? "Prenota" : "Sito"));
+      item.append(links);
+      list.append(item);
+    });
+    block.append(list);
+    return block;
+  });
+  el("itinerary").replaceChildren(...groups);
+}
+
+function openMemory() {
+  const cards = ["🎄","🎁","⭐","🎄","🎁","⭐"];
+  for (let index = cards.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [cards[index], cards[other]] = [cards[other], cards[index]];
+  }
+  const names = { "🎄": "albero", "🎁": "regalo", "⭐": "stella" };
+  const feedback = el("memory-status");
+  let opened = [];
+  let pairs = 0;
+  const buttons = cards.map((icon, index) => {
+    const button = node("button", "✦", "memory-card");
+    button.type = "button";
+    const covered = "Carta " + (index + 1) + " coperta";
+    button.setAttribute("aria-label", covered);
+    button.addEventListener("click", () => {
+      if (opened.length === 2 || opened.some((card) => card.button === button)) return;
+      button.textContent = icon;
+      button.dataset.open = "true";
+      button.setAttribute("aria-label", names[icon]);
+      opened.push({ button, icon, covered });
+      if (opened.length === 1) {
+        feedback.textContent = "Hai girato " + names[icon] + ". Cerca la sua coppia.";
+        return;
+      }
+      if (opened[0].icon === icon) {
+        opened.forEach(({ button: item }) => { item.dataset.matched = "true"; item.disabled = true; });
+        opened = [];
+        pairs += 1;
+        feedback.textContent = pairs === 3 ? "Tutte le coppie trovate. Buon Natale! ♥" : pairs + " di 3 coppie.";
+        (buttons.find((item) => !item.disabled) || el("memory-gift")).focus();
+      } else {
+        feedback.textContent = "Queste due sono diverse. Prova ancora.";
+        memoryTimer = window.setTimeout(() => {
+          opened.forEach(({ button: item, covered: label }) => {
+            item.textContent = "✦";
+            item.dataset.open = "false";
+            item.setAttribute("aria-label", label);
+          });
+          opened = [];
+        }, 900);
+      }
+    });
+    return button;
+  });
+  el("memory-grid").replaceChildren(...buttons);
+  feedback.textContent = "Gira una carta.";
+  show("memory");
+}
+
+photo(el("hero-image"), "navidad");
+Object.values(PHOTOS).forEach(([, , source, author, license, licenseUrl]) => {
+  const credit = node("li");
+  credit.append(external(source, author), " · ", external(licenseUrl, license));
+  el("photo-credits").append(credit);
+});
+el("preview-ballot").hidden = live || !preview;
+el("share-link").hidden = !live;
+if (!live && !preview) {
+  ["start", "see-plan", "plan-top"].forEach((id) => { el(id).hidden = true; });
+  const intro = el("intro").querySelector(".pad");
+  intro.querySelector("p:not(.eyebrow)").textContent = "Apri il link d’invito ricevuto dalla tua famiglia.";
+}
+buildItinerary();
+el("start").addEventListener("click", renderStage);
+el("see-plan").addEventListener("click", openGroup);
+el("plan-top").addEventListener("click", openGroup);
+el("stage-back").addEventListener("click", () => {
+  if (stageIndex === 0) show("intro");
+  else { stageIndex -= 1; renderStage(); }
+});
+el("stage-next").addEventListener("click", () => {
+  if (stageIndex === STAGES.length - 1) openBallot(true);
+  else { stageIndex += 1; renderStage(); }
+});
+el("ballot-back").addEventListener("click", () => votingFromGame ? renderStage() : openGroup());
+el("edit-vote").addEventListener("click", () => openBallot(false));
+el("vote-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const name = el("voter-name").value.trim();
+  if (!(live || preview) || submitting || !priorities.length || !name) return;
+  if (live && !identity) {
+    el("vote-status").textContent = "Apri il link da un browser aggiornato per poter votare.";
+    return;
+  }
+  submitting = true;
+  el("save-vote").disabled = true;
+  el("vote-status").textContent = "Salvataggio in corso…";
+  const ballot = { name, order: [...priorities] };
+  const snapshot = { identity, order: saved.order, name: saved.name };
+  if (live && !readSaved().identity) persist(snapshot);
+  try {
+    if (live) await request("madrid_family_vote", { p_invite: invite, p_device: identity, p_name: name, p_order: ballot.order });
+    persist({ identity, ...ballot });
+    Object.assign(saved, ballot);
+    openGroup();
+  } catch (error) {
+    el("vote-status").textContent = error.message;
+  } finally {
+    submitting = false;
+    el("save-vote").disabled = !priorities.length;
+  }
+});
+el("share-link").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(location.origin + location.pathname + location.hash);
+    el("share-status").textContent = "Link copiato.";
+  } catch { el("share-status").textContent = "Copia il link dalla barra degli indirizzi."; }
+});
+el("gift-open").addEventListener("click", () => show("gift"));
+el("memory-gift").addEventListener("click", () => show("gift"));
+el("gift-back").addEventListener("click", openGroup);
+el("memory-back").addEventListener("click", openGroup);
+el("memory-open").addEventListener("click", openMemory);
+if (live) window.setInterval(() => {
+  if (current === "group" && !document.hidden) refreshGroup();
+}, 15000);
+</script>
+</body>
+</html>
