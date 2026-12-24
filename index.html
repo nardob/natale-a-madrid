@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172d27">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
@@ -12,13 +12,13 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:#f0e5cf;color:var(--ink);font-family:system-ui,sans-serif;line-height:1.5}
-main{max-width:880px;margin:auto;padding:0 18px 32px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+main{max-width:880px;margin:auto;padding:0 max(18px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(16px,env(safe-area-inset-top)) 0 16px}
 .brand{font:700 clamp(1.05rem,4vw,1.45rem) Georgia,serif;color:var(--pine)}
 .brand span{color:var(--berry);margin-right:.3em}
 a{color:var(--berry);text-underline-offset:3px}
 button,input{font:inherit}
-button{min-height:44px;padding:9px 15px;border:1px solid var(--line);border-radius:9px;background:#fffcf5;color:var(--ink);cursor:pointer}
+button{min-height:44px;padding:9px 15px;border:1px solid var(--line);border-radius:9px;background:#fffcf5;color:var(--ink);cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.62;cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a45b1d;outline-offset:3px}
 .primary{background:var(--berry);border-color:var(--berry);color:white;font-weight:650}
@@ -36,11 +36,17 @@ p{margin:0 0 13px}
 .hero img{display:block;width:100%;height:auto}
 .hero h1{font-size:clamp(3.1rem,7.5vw,5.5rem);max-width:8ch;line-height:.89}
 @media(max-width:650px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:651px) and (max-height:480px) and (orientation:landscape){
+  .hero picture{display:grid;justify-items:center}
+  .hero img{width:auto;max-width:100%;max-height:calc(100svh - 75px)}
+  .hero .pad{padding-block:13px}
+}
 .hero .eyebrow,.gift .eyebrow{color:var(--gold)}
 .hero p:last-of-type{max-width:35ch}
 .hero .secondary,.gift .secondary{background:transparent;color:white;border-color:#c9bd9a}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
 .photo{height:clamp(150px,28vw,250px);background:var(--pine);position:relative;margin:0}
+.photo picture{display:block;height:100%}
 .photo img{width:100%;height:100%;object-fit:cover}
 .photo figcaption{position:absolute;bottom:10px;left:14px;background:var(--pine);color:white;padding:3px 9px;border-radius:5px;font-size:.8rem}
 fieldset{border:0;padding:0;margin:17px 0;min-width:0}
@@ -78,23 +84,56 @@ summary{cursor:pointer;font-weight:650;color:var(--pine)}
 .memory-discoveries{margin:6px 0 0;padding-left:20px;font-size:.85rem}
 footer{font-size:.78rem;color:var(--muted);padding:16px 0}
 footer ul{margin:7px 0 0;padding-left:18px}
-@media(max-width:450px){main{padding-inline:12px}.priority li{gap:6px}.rank-name{font-size:.94rem}.row-actions{gap:1px}}
+@media(max-width:650px){
+  main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+  header{padding:max(9px,env(safe-area-inset-top)) 0 9px;min-height:52px;gap:6px}
+  #plan-top{padding-inline:8px}
+  .hero .pad{padding:14px 15px}
+  .hero h1{max-width:none;font-size:clamp(1.9rem,8vw,3.4rem);line-height:1;margin-bottom:8px}
+  .hero .eyebrow{margin-bottom:4px}
+  .hero p:last-of-type{font-size:.94rem;line-height:1.4;margin-bottom:0}
+  .hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+  .hero .actions button{min-height:46px;padding-inline:7px;line-height:1.22}
+  #game .photo{display:none}
+  #game .pad{padding:15px}
+  #game h2{font-size:clamp(1.75rem,7vw,2.4rem);margin-bottom:8px}
+  #game .eyebrow{margin-bottom:4px}
+  #stage-intro{font-size:.94rem;line-height:1.4;margin-bottom:8px}
+  #game fieldset{margin:10px 0}
+  #game legend{margin-bottom:4px}
+  #game .photo-choice img{aspect-ratio:1.85}
+  #game .photo-choice span{padding:7px 8px;font-size:.9rem}
+  #game .actions{margin-top:10px}
+  .primary{min-height:46px}
+  #voter-name{font-size:16px}
+  .priority li{gap:6px}
+  .rank-name{font-size:.95rem}
+  .row-actions{gap:3px}
+  #group .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #group .actions .primary,#memory-open{grid-column:1/-1}
+  #group .actions .plain{padding-inline:5px;line-height:1.3}
+  .memory-grid{margin-top:8px}
+}
+@media(max-width:360px){.priority .activity-thumb,.results .activity-thumb{width:38px;height:34px}}
 </style>
 </head>
 <body>
 <main>
 <header><div class="brand"><span aria-hidden="true">✦</span> Natale a Madrid</div><button type="button" class="plain" id="plan-top">Classifica</button></header>
 <section class="panel hero" id="intro">
+<picture>
+<source type="image/webp" srcset="./photos/famiglia-480.webp 480w, ./photos/famiglia-768.webp 768w, ./photos/famiglia-992.webp 992w" sizes="(max-width: 650px) calc(100vw - 26px), (max-width: 880px) 49vw, 416px">
 <img id="hero-image" src="./photos/famiglia-madrid.jpg" width="992" height="994" fetchpriority="high" alt="Ritratto illustrato della famiglia">
+</picture>
 <div class="pad">
 <p class="eyebrow">Un viaggio in famiglia</p>
 <h1 tabindex="-1">Natale a Madrid</h1>
-<p>Tre livelli di scelte, una lista da decidere insieme e un regalo da aprire.</p>
-<div class="actions"><button type="button" class="primary" id="start">Cominciamo</button><button type="button" class="secondary" id="see-plan">Vediamo la classifica</button><button type="button" class="secondary" id="retry-invite" hidden>Riprova</button></div>
+<p>Scegli cosa fare a Madrid e scopri il regalo.</p>
+<div class="actions"><button type="button" class="primary" id="start">Cominciamo</button><button type="button" class="secondary" id="see-plan">Vedi la classifica</button><button type="button" class="secondary" id="retry-invite" hidden>Riprova</button></div>
 </div>
 </section>
 <section class="panel" id="game" hidden>
-<figure class="photo"><img id="stage-image" alt=""><figcaption id="stage-caption"></figcaption></figure>
+<figure class="photo"><picture><source id="stage-photo-source" media="(min-width: 651px)" type="image/webp"><img alt=""></picture><figcaption id="stage-caption"></figcaption></figure>
 <div class="pad">
 <p class="eyebrow" id="stage-number"></p><h2 tabindex="-1" id="stage-title"></h2><p id="stage-intro"></p><div id="stage-pairs"></div>
 <div class="actions"><button class="primary" type="button" id="stage-next" disabled>Continua</button><button class="plain" type="button" id="stage-back">Indietro</button></div>
@@ -121,7 +160,7 @@ footer ul{margin:7px 0 0;padding-left:18px}
 </section>
 <section class="panel pad" id="memory" hidden>
 <h2 tabindex="-1">Il memory delle curiosità</h2><p>Trova le sei coppie. Gira due carte alla volta e abbina ogni foto al suo indizio.</p>
-<div class="memory-grid" id="memory-grid"></div><p class="note" id="memory-status" role="status"></p>
+<p class="note" id="memory-status" role="status"></p><div class="memory-grid" id="memory-grid"></div>
 <ul class="memory-discoveries" id="memory-discoveries" hidden></ul>
 <div class="actions"><button class="primary" type="button" id="memory-gift">Apri il regalo</button><button class="plain" type="button" id="memory-back">Torna alla lista</button></div>
 </section>
@@ -135,8 +174,7 @@ footer ul{margin:7px 0 0;padding-left:18px}
 </main>
 <script>
 const ACTIVITIES = [["prado","Museo del Prado"],["palazzo","Palazzo Reale"],["reina","Museo Reina Sofía"],["thyssen","Museo Thyssen-Bornemisza"],["cerralbo","Museo Cerralbo"],["romanticismo","Museo del Romanticismo"],["storia","Museo di Storia di Madrid"],["san-isidro","Museo di San Isidro"],["plaza-mayor","Plaza Mayor"],["retiro","Parco del Retiro"],["debod","Tempio di Debod al tramonto"],["alcala","Puerta de Alcalá"],["colon","Plaza de Colón"],["sol","Puerta del Sol"],["gran-via","Luci di Natale sulla Gran Vía"],["almudena","Cattedrale dell’Almudena"],["san-andres","Chiesa di San Andrés Apóstol"],["letras","Barrio de las Letras"],["latina","La Latina"],["lavapies","Lavapiés"],["malasana","Malasaña"],["cabalgata","Cabalgata de Reyes"],["ventas","Plaza de Toros de Las Ventas"],["bernabeu","Stadio Santiago Bernabéu"],["toledo","Gita a Toledo"],["segovia","Gita a Segovia"],["escorial","Monastero di El Escorial"]];
-const STAGES = [{"title":"Un pomeriggio al museo","image":"retiro","caption":"Una pausa al Retiro","intro":"Quale visita metteresti in programma?","pairs":[["prado","reina"],["palazzo","thyssen"]]},{"title":"Tra piazze e luci","image":"plaza","caption":"Plaza Mayor","intro":"Scegli dove vorresti fare la prossima passeggiata.","pairs":[["plaza-mayor","retiro"],["debod","gran-via"]]},{"title":"Una giornata da ricordare","image":"navidad","caption":"Gran Vía","intro":"Cosa ti piacerebbe raccontare al ritorno?","pairs":[["cabalgata","bernabeu"],["toledo","segovia"]]}];
-const PHOTOS = {"navidad":["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Navidad_-_Gran_Via_-_Madrid_01.jpg/960px-Navidad_-_Gran_Via_-_Madrid_01.jpg","Le luci di Natale sulla Gran Vía","https://commons.wikimedia.org/wiki/File:Navidad_-_Gran_Via_-_Madrid_01.jpg","Javier Perez Montes","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],"retiro":["https://upload.wikimedia.org/wikipedia/commons/4/49/Cristal_Palace_Madrid.jpg","Il Palacio de Cristal al Retiro","https://commons.wikimedia.org/wiki/File:Cristal_Palace_Madrid.jpg","Carlos Reusser Monsálvez","CC0 1.0","https://creativecommons.org/publicdomain/zero/1.0/"],"plaza":["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Plaza_Mayor_%28Madrid%29.jpg/960px-Plaza_Mayor_%28Madrid%29.jpg","Plaza Mayor illuminata a Natale","https://commons.wikimedia.org/wiki/File:Plaza_Mayor_(Madrid).jpg","Carlos M. M.","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"]};
+const STAGES = [{"title":"Un pomeriggio al museo","image":"retiro","caption":"Una pausa al Retiro","intro":"Quale visita metteresti in programma?","pairs":[["prado","reina"],["palazzo","thyssen"]]},{"title":"Tra piazze e luci","image":"plaza-mayor","caption":"Plaza Mayor","intro":"Scegli dove vorresti fare la prossima passeggiata.","pairs":[["plaza-mayor","retiro"],["debod","gran-via"]]},{"title":"Una giornata da ricordare","image":"gran-via","caption":"Gran Vía","intro":"Cosa ti piacerebbe raccontare al ritorno?","pairs":[["cabalgata","bernabeu"],["toledo","segovia"]]}];
 const ACTIVITY_PHOTOS = {"prado":["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Museo_del_Prado_2016_%2825185969599%29.jpg/500px-Museo_del_Prado_2016_%2825185969599%29.jpg","https://commons.wikimedia.org/wiki/File:Museo_del_Prado_2016_(25185969599).jpg","Emilio J. Rodríguez Posada","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0"],"palazzo":["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg/500px-Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg","https://commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_Julio_2016_(cropped).jpg","Tim Adams","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0"],"reina":["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Museo_Reina_Sofia-exterior.jpg/500px-Museo_Reina_Sofia-exterior.jpg","https://commons.wikimedia.org/wiki/File:Museo_Reina_Sofia-exterior.jpg","Nemo","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0"],"thyssen":["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Museo_Thyssen-Bornemisza_%28Madrid%29_07.jpg/500px-Museo_Thyssen-Bornemisza_%28Madrid%29_07.jpg","https://commons.wikimedia.org/wiki/File:Museo_Thyssen-Bornemisza_(Madrid)_07.jpg","Luis García (Zaqarbal)","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0"],"cerralbo":["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Palacio_del_Marqu%C3%A9s_de_Cerralbo_%28Madrid%29_01.jpg/500px-Palacio_del_Marqu%C3%A9s_de_Cerralbo_%28Madrid%29_01.jpg","https://commons.wikimedia.org/wiki/File:Palacio_del_Marqu%C3%A9s_de_Cerralbo_(Madrid)_01.jpg","Luis García (Zaqarbal)","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0"],"romanticismo":["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Madrid%2C_Museo_del_Romanticismo_%2826698290717%29.jpg/500px-Madrid%2C_Museo_del_Romanticismo_%2826698290717%29.jpg","https://commons.wikimedia.org/wiki/File:Madrid,_Museo_del_Romanticismo_(26698290717).jpg","manuel m. v. from Valdemoro, Spain","CC BY 2.0","https://creativecommons.org/licenses/by/2.0"],"storia":["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Museo_de_Historia_de_Madrid_%28Espa%C3%B1a%29_03.jpg/500px-Museo_de_Historia_de_Madrid_%28Espa%C3%B1a%29_03.jpg","https://commons.wikimedia.org/wiki/File:Museo_de_Historia_de_Madrid_(Espa%C3%B1a)_03.jpg","Luis García (Zaqarbal)","CC BY-SA 3.0 es","https://creativecommons.org/licenses/by-sa/3.0/es/deed.en"],"san-isidro":["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Museo_de_San_Isidro.jpg/500px-Museo_de_San_Isidro.jpg","https://commons.wikimedia.org/wiki/File:Museo_de_San_Isidro.jpg","J.L. de Diego","Public domain","https://creativecommons.org/publicdomain/mark/1.0/"],"plaza-mayor":["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Plaza_Mayor_%28Madrid%29.jpg/500px-Plaza_Mayor_%28Madrid%29.jpg","https://commons.wikimedia.org/wiki/File:Plaza_Mayor_(Madrid).jpg","Carlos M. M.","CC BY 4.0","https://creativecommons.org/licenses/by/4.0"],"retiro":["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Cristal_Palace_Madrid.jpg/500px-Cristal_Palace_Madrid.jpg","https://commons.wikimedia.org/wiki/File:Cristal_Palace_Madrid.jpg","Carlos Reusser Monsalvez","CC0","https://creativecommons.org/publicdomain/zero/1.0/deed.en"],"debod":["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Sunset_at_Templo_de_Debod.jpg/500px-Sunset_at_Templo_de_Debod.jpg","https://commons.wikimedia.org/wiki/File:Sunset_at_Templo_de_Debod.jpg","MGR from Madrid, Spain","CC BY 2.0","https://creativecommons.org/licenses/by/2.0"],"alcala":["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/2026._La_Puerta_de_Alcal%C3%A1_%28Madrid%29._Espa%C3%B1a._Spain.jpg/500px-2026._La_Puerta_de_Alcal%C3%A1_%28Madrid%29._Espa%C3%B1a._Spain.jpg","https://commons.wikimedia.org/wiki/File:2026._La_Puerta_de_Alcal%C3%A1_(Madrid)._Espa%C3%B1a._Spain.jpg","CARLOS TEIXIDOR CADENAS","CC BY 4.0","https://creativecommons.org/licenses/by/4.0"],"colon":["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Plaza_de_Col%C3%B3n_%28Madrid%29_12.jpg/500px-Plaza_de_Col%C3%B3n_%28Madrid%29_12.jpg","https://commons.wikimedia.org/wiki/File:Plaza_de_Col%C3%B3n_(Madrid)_12.jpg","Miguel GR from Madrid (Spain)","CC BY 2.0","https://creativecommons.org/licenses/by/2.0"],"sol":["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/MADRID_100206_UDCI_023.jpg/500px-MADRID_100206_UDCI_023.jpg","https://commons.wikimedia.org/wiki/File:MADRID_100206_UDCI_023.jpg","Alfredo Urdaci / PromoMadrid","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0"],"gran-via":["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Navidad_-_Gran_Via_-_Madrid_01.jpg/500px-Navidad_-_Gran_Via_-_Madrid_01.jpg","https://commons.wikimedia.org/wiki/File:Navidad_-_Gran_Via_-_Madrid_01.jpg","Javier Perez Montes","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0"],"almudena":["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Almudena_2022_-_overview.jpg/500px-Almudena_2022_-_overview.jpg","https://commons.wikimedia.org/wiki/File:Almudena_2022_-_overview.jpg","Fernando","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0"],"san-andres":["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Exterior_of_the_Church_of_San_Andr%C3%A9s%2C_Madrid_04.jpg/500px-Exterior_of_the_Church_of_San_Andr%C3%A9s%2C_Madrid_04.jpg","https://commons.wikimedia.org/wiki/File:Exterior_of_the_Church_of_San_Andr%C3%A9s,_Madrid_04.jpg","Kent Wang","CC BY 4.0","https://creativecommons.org/licenses/by/4.0"],"letras":["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Plaza_de_Santa_Ana%2C_Madrid_%2826159833570%29.jpg/500px-Plaza_de_Santa_Ana%2C_Madrid_%2826159833570%29.jpg","https://commons.wikimedia.org/wiki/File:Plaza_de_Santa_Ana,_Madrid_(26159833570).jpg","Edgardo W. Olivera from Montevideo, Uruguay","CC BY 2.0","https://creativecommons.org/licenses/by/2.0"],"latina":["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Bas%C3%ADlica_de_San_Francisco_el_Grande_%28Madrid%29_03.jpg/500px-Bas%C3%ADlica_de_San_Francisco_el_Grande_%28Madrid%29_03.jpg","https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_San_Francisco_el_Grande_(Madrid)_03.jpg","J.L. De Diego","Public domain","https://creativecommons.org/publicdomain/mark/1.0/"],"lavapies":["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Lavapi%C3%A9s.JPG/500px-Lavapi%C3%A9s.JPG","https://commons.wikimedia.org/wiki/File:Lavapi%C3%A9s.JPG","Garygillmore","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],"malasana":["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Monumento_a_Daoiz_y_Velarde_en_la_Plaza_del_2_de_Mayo_de_Madrid.jpg/500px-Monumento_a_Daoiz_y_Velarde_en_la_Plaza_del_2_de_Mayo_de_Madrid.jpg","https://commons.wikimedia.org/wiki/File:Monumento_a_Daoiz_y_Velarde_en_la_Plaza_del_2_de_Mayo_de_Madrid.jpg","Matiaest","Public domain","https://creativecommons.org/publicdomain/mark/1.0/"],"cabalgata":["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Preparadas_las_nuevas_Carrozas_de_los_Reyes_Magos_para_la_Cabalgata_2019_05.jpg/500px-Preparadas_las_nuevas_Carrozas_de_los_Reyes_Magos_para_la_Cabalgata_2019_05.jpg","https://commons.wikimedia.org/wiki/File:Preparadas_las_nuevas_Carrozas_de_los_Reyes_Magos_para_la_Cabalgata_2019_05.jpg","Diario de Madrid","CC BY 4.0","https://creativecommons.org/licenses/by/4.0"],"ventas":["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Plaza_de_Toros_de_Las_Ventas_%28Madrid%29_04_modified.jpg/500px-Plaza_de_Toros_de_Las_Ventas_%28Madrid%29_04_modified.jpg","https://commons.wikimedia.org/wiki/File:Plaza_de_Toros_de_Las_Ventas_(Madrid)_04_modified.jpg","Luis García (Zaqarbal)","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0"],"bernabeu":["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Estadio_Santiago_Bernab%C3%A9u_40.jpg/500px-Estadio_Santiago_Bernab%C3%A9u_40.jpg","https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_40.jpg","Luis García (Zaqarbal)","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0"],"toledo":["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Toledo_%2837737041515%29.jpg/500px-Toledo_%2837737041515%29.jpg","https://commons.wikimedia.org/wiki/File:Toledo_(37737041515).jpg","Dmitry Dzhus from London","CC BY 2.0","https://creativecommons.org/licenses/by/2.0"],"segovia":["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Segovia_-_02.jpg/500px-Segovia_-_02.jpg","https://commons.wikimedia.org/wiki/File:Segovia_-_02.jpg","Carlos Delgado","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0"],"escorial":["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Monasterio_de_El_Escorial_en_Madrid.jpg/500px-Monasterio_de_El_Escorial_en_Madrid.jpg","https://commons.wikimedia.org/wiki/File:Monasterio_de_El_Escorial_en_Madrid.jpg","Zvonimir Stamenov","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0"],"mem-orso":["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Escultura_del_Oso_y_el_Madro%C3%B1o%2C_Puerta_del_Sol%2C_Madrid%2C_Espa%C3%B1a%2C_Spain.jpg/500px-Escultura_del_Oso_y_el_Madro%C3%B1o%2C_Puerta_del_Sol%2C_Madrid%2C_Espa%C3%B1a%2C_Spain.jpg","https://commons.wikimedia.org/wiki/File:Escultura_del_Oso_y_el_Madro%C3%B1o,_Puerta_del_Sol,_Madrid,_Espa%C3%B1a,_Spain.jpg","CARLOS TEIXIDOR CADENAS","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0"],"mem-churros":["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Chocolate_con_churros_-_San_Gin%C3%A9s_-_Madrid.jpg/500px-Chocolate_con_churros_-_San_Gin%C3%A9s_-_Madrid.jpg","https://commons.wikimedia.org/wiki/File:Chocolate_con_churros_-_San_Gin%C3%A9s_-_Madrid.jpg","Barcex","CC BY-SA 2.5","https://creativecommons.org/licenses/by-sa/2.5"],"mem-roscon":["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Rosc%C3%B3n_de_Reyes_%28con_Crema%29.jpg/500px-Rosc%C3%B3n_de_Reyes_%28con_Crema%29.jpg","https://commons.wikimedia.org/wiki/File:Rosc%C3%B3n_de_Reyes_(con_Crema).jpg","Tamorlan","CC BY 3.0","https://creativecommons.org/licenses/by/3.0"]};
 const CURIOSITIES = [{"id":"mem-orso","name":"L’orso e il corbezzolo","clue":"È il simbolo di Madrid. La statua si trova a Puerta del Sol.","source":"https://www.esmadrid.com/sites/default/files/documentos/booklet_madrid_icons_x_monocle.pdf#page=10"},{"id":"mem-churros","name":"Churros con cioccolato","clue":"A San Ginés si intingono nel cioccolato caldo e denso.","source":"https://www.madridcitytourism.com/en/editorial/chocolate-with-churros-madrid"},{"id":"mem-roscon","name":"Roscón de Reyes","clue":"Nella ciambella dei Re Magi si nasconde una sorpresa.","source":"https://www.spain.info/es/descubrir-espana/navidad-experiencias-gastronomicas-espana/"},{"id":"retiro","name":"Palacio de Cristal","clue":"La serra del Retiro fu costruita nel 1887 per piante tropicali.","source":"https://www.madridcitytourism.com/puntos-de-interes/palacio-de-cristal"},{"id":"debod","name":"Tempio di Debod","clue":"Arrivò dall’Egitto e fu ricostruito a Madrid pietra per pietra.","source":"https://www.madridcitytourism.com/puntos-de-interes/templo-de-debod"},{"id":"plaza-mayor","name":"Plaza Mayor a Natale","clue":"Qui a Natale si comprano addobbi e statuine del presepe.","source":"https://www.spain.info/es/top/navidad-madrid/"}];
 const CONFIG = {"publishableKey":"sb_publishable_v3_TyARISh7BWnNB5i1Igw_a-W_TIxV","url":"https://snzxfmeerqzpytemyfoi.supabase.co"};
@@ -190,11 +228,6 @@ function show(id) {
   window.scrollTo(0, 0);
 }
 
-function photo(img, id) {
-  const [src, alt] = PHOTOS[id];
-  img.src = src;
-  img.alt = alt;
-}
 
 function activityPhoto(id, className) {
   const image = node("img", undefined, className);
@@ -203,12 +236,8 @@ function activityPhoto(id, className) {
   image.loading = "lazy";
   image.decoding = "async";
   image.dataset.activityPhoto = id;
-  if (location.protocol === "file:") {
-    image.src = remote;
-  } else {
-    image.addEventListener("error", () => { image.src = remote; }, { once: true });
-    image.src = "./photos/" + id + ".jpg";
-  }
+  image.addEventListener("error", () => { image.src = remote; }, { once: true });
+  image.src = "./photos/" + id + ".webp";
   return image;
 }
 
@@ -221,7 +250,7 @@ function photoChoice(id, className) {
 
 function renderStage() {
   const stage = STAGES[stageIndex];
-  photo(el("stage-image"), stage.image);
+  el("stage-photo-source").srcset = "./photos/" + stage.image + ".webp";
   el("stage-caption").textContent = stage.caption;
   el("stage-number").textContent = "Livello " + (stageIndex + 1) + " di " + STAGES.length;
   el("stage-title").textContent = stage.title;
