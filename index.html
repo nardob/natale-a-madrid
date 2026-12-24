@@ -90,7 +90,7 @@ footer ul{margin:7px 0 0;padding-left:18px}
 <p class="eyebrow">Un viaggio in famiglia</p>
 <h1 tabindex="-1">Natale a Madrid</h1>
 <p>Tre livelli di scelte, una lista da decidere insieme e un regalo da aprire.</p>
-<div class="actions"><button type="button" class="primary" id="start">Cominciamo</button><button type="button" class="secondary" id="see-plan">Vediamo l’itinerario</button></div>
+<div class="actions"><button type="button" class="primary" id="start">Cominciamo</button><button type="button" class="secondary" id="see-plan">Vediamo l’itinerario</button><button type="button" class="secondary" id="retry-invite" hidden>Riprova</button></div>
 </div>
 </section>
 <section class="panel" id="game" hidden>
@@ -443,11 +443,35 @@ Object.values(PHOTOS).forEach(([, , source, author, license, licenseUrl]) => {
   el("photo-credits").append(credit);
 });
 el("preview-ballot").hidden = live || !preview;
-el("share-link").hidden = !live;
-if (!live && !preview) {
-  ["start", "see-plan", "plan-top"].forEach((id) => { el(id).hidden = true; });
-  const intro = el("intro").querySelector(".pad");
-  intro.querySelector("p:not(.eyebrow)").textContent = "Apri il link d’invito ricevuto dalla tua famiglia.";
+const inviteCopy = el("intro").querySelector("p:not(.eyebrow)");
+const welcomeCopy = inviteCopy.textContent;
+const inviteControls = ["start", "see-plan", "plan-top", "share-link"];
+const retryInvite = el("retry-invite");
+
+async function checkInvitation() {
+  retryInvite.hidden = true;
+  inviteCopy.textContent = "Verifica dell’invito in corso…";
+  try {
+    await request("madrid_family_state", { p_invite: invite, p_device: null });
+    inviteCopy.textContent = welcomeCopy;
+    inviteControls.forEach((id) => { el(id).hidden = false; });
+  } catch (error) {
+    inviteCopy.textContent = error instanceof TypeError
+      ? "Connessione alla lista non riuscita. Riprova tra poco."
+      : error.message;
+    retryInvite.hidden = false;
+  }
+}
+
+el("share-link").hidden = true;
+if (!preview || live) {
+  inviteControls.forEach((id) => { el(id).hidden = true; });
+  if (live) {
+    retryInvite.addEventListener("click", checkInvitation);
+    checkInvitation();
+  } else {
+    inviteCopy.textContent = "Apri il link d’invito ricevuto dalla tua famiglia.";
+  }
 }
 buildItinerary();
 el("start").addEventListener("click", renderStage);
