@@ -32,11 +32,10 @@ h1:focus,h2:focus{outline:none}
 p{margin:0 0 13px}
 .panel{border-radius:22px;background:var(--cream);overflow:hidden;border:1px solid #dccdb2;box-shadow:0 18px 54px #3926111a}
 .pad{padding:clamp(19px,5vw,42px)}
-.hero{position:relative;display:grid;align-items:end;min-height:435px;isolation:isolate;color:white;background:var(--pine)}
-.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero img{z-index:-2;object-position:center 58%}
-.hero:after{content:"";z-index:-1;background:linear-gradient(0deg,#162a24 0%,#162a24e8 24%,#162a2452 61%,#162a241f 100%)}
-.hero h1{font-size:clamp(3.1rem,10vw,6.45rem);max-width:8ch;line-height:.86}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);align-items:center;color:white;background:var(--pine)}
+.hero img{display:block;width:100%;height:auto}
+.hero h1{font-size:clamp(3.1rem,7.5vw,5.5rem);max-width:8ch;line-height:.89}
+@media(max-width:650px){.hero{grid-template-columns:minmax(0,1fr)}}
 .hero .eyebrow,.gift .eyebrow{color:var(--gold)}
 .hero p:last-of-type{max-width:35ch}
 .hero .secondary,.gift .secondary{background:transparent;color:white;border-color:#c9bd9a}
@@ -79,14 +78,14 @@ summary{cursor:pointer;font-weight:650;color:var(--pine)}
 .memory-discoveries{margin:6px 0 0;padding-left:20px;font-size:.85rem}
 footer{font-size:.78rem;color:var(--muted);padding:16px 0}
 footer ul{margin:7px 0 0;padding-left:18px}
-@media(max-width:450px){main{padding-inline:12px}.hero{min-height:435px}.priority li{gap:6px}.rank-name{font-size:.94rem}.row-actions{gap:1px}}
+@media(max-width:450px){main{padding-inline:12px}.priority li{gap:6px}.rank-name{font-size:.94rem}.row-actions{gap:1px}}
 </style>
 </head>
 <body>
 <main>
 <header><div class="brand"><span aria-hidden="true">✦</span> Natale a Madrid</div><button type="button" class="plain" id="plan-top">Classifica</button></header>
 <section class="panel hero" id="intro">
-<img id="hero-image" fetchpriority="high" alt="">
+<img id="hero-image" src="./photos/famiglia-madrid.jpg" width="992" height="994" fetchpriority="high" alt="Ritratto illustrato della famiglia">
 <div class="pad">
 <p class="eyebrow">Un viaggio in famiglia</p>
 <h1 tabindex="-1">Natale a Madrid</h1>
@@ -448,7 +447,6 @@ function openMemory() {
   show("memory");
 }
 
-photo(el("hero-image"), "navidad");
 new Map([...ACTIVITIES, ...CURIOSITIES.map(({ id, name }) => [id, name])]).forEach((name, id) => {
   const [, source, author, license, licenseUrl] = ACTIVITY_PHOTOS[id];
   const credit = node("li");
